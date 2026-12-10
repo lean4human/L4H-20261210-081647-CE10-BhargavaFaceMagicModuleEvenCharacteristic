@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be a unital ring whose characteristic $c$ is a positive even integer.",
+      "id": "unital-ring-positive-even-characteristic",
+      "lean_fragment": "∀ (R : Type u) [Ring R] (c : ℕ) [CharP R c], 0 < c → Even c →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 0$, index the vertices of the $n$-dimensional hypercube of order two by subsets $S\\subseteq\\{1,\\ldots,n\\}$. An array $A=(a_S)$ with entries in $R$",
+      "id": "vertex-index-and-array-domain",
+      "lean_fragment": "def BhargavaFaceMagic.FaceMagic {R : Type u} [Ring R] (n : ℕ) (f : Finset (Fin n) → R) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is face-magic if there is a common face sum $C\\in R$ such that\n\\[\na_S+a_{S\\cup\\{i\\}}+a_{S\\cup\\{j\\}}+a_{S\\cup\\{i,j\\}}=C\n\\]\nfor every $S$ and distinct $i,j\\in\\{1,\\ldots,n\\}\\setminus S$.",
+      "id": "common-two-coordinate-face-sum",
+      "lean_fragment": "∃ C : R, ∀ (S : Finset (Fin n)) (i j : Fin n),\n    i ∉ S → j ∉ S → i ≠ j →\n      f S + f (insert i S) + f (insert j S) + f (insert i (insert j S)) = C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $U_n(R)$ be the left $R$-module of these arrays under entrywise operations.",
+      "id": "left-module-of-arrays",
+      "lean_fragment": "def BhargavaFaceMagic.faceMagicModule {R : Type u} [Ring R] (n : ℕ) :\n    Submodule R (Finset (Fin n) → R) where\n  carrier := {f | BhargavaFaceMagic.FaceMagic n f}\n  zero_mem' := by\n    refine ⟨0, ?_⟩\n    intro S i j hi hj hij\n    simp\n  add_mem' := by\n    rintro f g ⟨C, hC⟩ ⟨D, hD⟩\n    refine ⟨C + D, ?_⟩\n    intro S i j hi hj hij\n    calc\n      (f + g) S + (f + g) (insert i S) + (f + g) (insert j S) +\n          (f + g) (insert i (insert j S)) =\n        (f S + f (insert i S) + f (insert j S) + f (insert i (insert j S))) +\n          (g S + g (insert i S) + g (insert j S) + g (insert i (insert j S))) := by\n            simp only [Pi.add_apply]\n            abel\n      _ = C + D := by rw [hC S i j hi hj hij, hD S i j hi hj hij]\n  smul_mem' := by\n    intro r f ⟨C, hC⟩\n    refine ⟨r • C, ?_⟩\n    intro S i j hi hj hij\n    simpa only [Pi.smul_apply, smul_add] using\n      congrArg (fun z : R => r • z) (hC S i j hi hj hij)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U_0(R)\\cong R,\\qquad U_1(R)\\cong R\\times R",
+      "id": "dimensions-zero-and-one",
+      "lean_fragment": "Nonempty (BhargavaFaceMagic.faceMagicModule (R := R) 0 ≃ₗ[R] R) ∧\n    Nonempty (BhargavaFaceMagic.faceMagicModule (R := R) 1 ≃ₗ[R] R × R) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U_n(R)\\cong R\\times R^n\\times R\\quad(n\\ge 2).",
+      "id": "dimensions-at-least-two",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →\n      Nonempty (BhargavaFaceMagic.faceMagicModule (R := R) n ≃ₗ[R] R × (Fin n → R) × R)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-006e51d3321787a1dd9f972d314c4056c39fa984",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the left-module isomorphism type in each dimension. In dimensions at least two, the fixed solution uses the empty-set entry, the singleton entries and the common face sum.",
+      "credit": "Manjul Bhargava posed the question in §6.2 of arXiv:2609.26762v1. The fixed TrureTuring theorem by its contributors gives the classification over all unital rings.",
+      "motivation": "Bhargava asks how the module of order-two face-magic arrays behaves in positive even characteristic. The change of variables used in §2 relies on the invertibility of two.",
+      "statement": "Let $R$ be a unital ring of positive even characteristic. For each integer $n\\ge 0$, index the vertices of the $n$-dimensional hypercube of order two by subsets $S\\subseteq\\{1,\\ldots,n\\}$. An array $A=(a_S)$ with entries in $R$ is face-magic if there is a common face sum $C\\in R$ such that\n\\[\na_S+a_{S\\cup\\{i\\}}+a_{S\\cup\\{j\\}}+a_{S\\cup\\{i,j\\}}=C\n\\]\nfor every $S$ and distinct $i,j\\in\\{1,\\ldots,n\\}\\setminus S$. Let $U_n(R)$ be the left $R$-module of these arrays under entrywise operations.\n\nDetermine the structure of $U_n(R)$. Establish the following isomorphisms of left $R$-modules for every such ring:\n\\[\nU_0(R)\\cong R,\\qquad U_1(R)\\cong R\\times R,\\qquad\nU_n(R)\\cong R\\times R^n\\times R\\quad(n\\ge 2).\n\\]",
+      "title": "Bhargava’s face-magic hypercube module in positive even characteristic"
+    },
+    "zh": {
+      "contribution": "冻结命题给出每个维数的左模同构类型。当维数至少为二时，固定解答用空集处的值、各单元素集处的值以及共同面和作为坐标。",
+      "credit": "原问题由 Manjul Bhargava 在 arXiv:2609.26762v1 第 6.2 节提出。TrureTuring 贡献者的固定上游定理给出任意含幺环上的分类。",
+      "motivation": "Bhargava 在论文第 6.2 节询问偶正特征下面幻数组的模结构。第 2 节所用坐标变换的行列式为 2，其求逆用到 2 可逆。",
+      "statement": "设 $R$ 为偶正特征的含幺环。对每个整数 $n\\ge 0$，用子集 $S\\subseteq\\{1,\\ldots,n\\}$ 标记每个方向有两个位置的 $n$ 维超立方体顶点。称取值于 $R$ 的数组 $A=(a_S)$ 为面幻数组，当且仅当存在共同的面和 $C\\in R$，使得对每个 $S$ 和任意不同的 $i,j\\in\\{1,\\ldots,n\\}\\setminus S$ 都有\n\\[\na_S+a_{S\\cup\\{i\\}}+a_{S\\cup\\{j\\}}+a_{S\\cup\\{i,j\\}}=C\n\\]\n\n记 $U_n(R)$ 为这些数组在逐项运算下构成的左 $R$-模。\n\n求 $U_n(R)$ 的结构。证明对每个这样的环，存在如下左 $R$-模同构。\n\\[\nU_0(R)\\cong R,\\qquad U_1(R)\\cong R\\times R,\\qquad\nU_n(R)\\cong R\\times R^n\\times R\\quad(n\\ge 2).\n\\]",
+      "title": "Bhargava 的偶正特征面幻超立方体模结构问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081647-CE10-BhargavaFaceMagicModuleEvenCharacteristic",
+  "review_scope": {
+    "boundary_cases": "Dimensions zero and one have no two-coordinate faces and therefore have one and two unconstrained entries, respectively. Dimension two is the first instance with a face.",
+    "correspondence": {
+      "conclusion": "For each R the target asks for left-linear equivalences with R in dimension zero, R × R in dimension one, and R × (Fin n → R) × R in every dimension n at least two.",
+      "correspondence": "The relabeling from Fin n to positions 1 through n preserves the subset indices, the four entries of each face, and the quantifier for the one common sum. Lean’s finite function module realizes the middle factor R^n.",
+      "definitions": "Equations (1) through (4) in §2 on printed pp. 11–12 define full binary-coordinate arrays and a common sum over all two-coordinate faces.",
+      "hypotheses": "R is a unital ring of characteristic c with 0 < c and Even c. The array entries are arbitrary elements of R, and all natural dimensions are covered by the three cases.",
+      "reviewer": "site-review-xj1xRGO0CrSvJuPIIjsXxIu0BrROu2COjZAL7seNtEM",
+      "scope": "The first bullet of §6.2 is the selected problem. The broader noninvertibility remark on p. 27 and the prescribed-entry orbit and subset-sum questions have distinct scopes. The explicit answer comes from the fixed TrureTuring theorem.",
+      "source_statement": "Manjul Bhargava, arXiv:2609.26762v1, §6.2, printed p. 29, first closing bullet, asks for the R-module structure of face-magic hypercubes when the characteristic is even and positive."
+    },
+    "dependencies": "The source correspondence uses Bhargava equations (1) through (4) and the §6.2 question. Target.lean imports Mathlib and defines its own predicate and submodule. The proposed proof invokes the separate fixed TrureTuring theorem.",
+    "domains": "The scalar ring may be noncommutative. Vertex indices are finite subsets of the n coordinate directions and all three codomains use the regular left R-module.",
+    "nonvacuity": "The ring ℤ/2ℤ satisfies the characteristic premises. The zero array belongs to the module in every dimension, and at n = 2 the face predicate imposes an actual equality with its witness.",
+    "preparer": "site-publication-006e51d3321787a1dd9f972d314c4056c39fa984",
+    "reviewer": "site-review-xj1xRGO0CrSvJuPIIjsXxIu0BrROu2COjZAL7seNtEM",
+    "source_sha256": "fffb8d2ebac07a86d71d128e969c40895fbfa31f5b297ab84607313b79aa5ea1",
+    "target_digest": "c4207c105afc454f1d363ef1c28daeda6544d8183879e0907013257accdef3cb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manjul Bhargava"
+    ],
+    "locator": "§6.2, printed p. 29, first bullet in the closing list of questions (“What is the structure of the R-module … when the characteristic is even and positive?”).",
+    "path": "README.md",
+    "prior_credit": "Manjul Bhargava posed the question in §6.2 of arXiv:2609.26762v1. TrureTuring contributors proved the classification over arbitrary unital rings in D5.S3.Combinatorics.Graph.Hypercube.FaceMagicModule.face_magic_module_structure at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "006e51d3321787a1dd9f972d314c4056c39fa984",
+    "sha256": "fffb8d2ebac07a86d71d128e969c40895fbfa31f5b297ab84607313b79aa5ea1"
+  },
+  "source_digest": "fffb8d2ebac07a86d71d128e969c40895fbfa31f5b297ab84607313b79aa5ea1",
+  "sources": {
+    "README.md": {
+      "sha256": "fffb8d2ebac07a86d71d128e969c40895fbfa31f5b297ab84607313b79aa5ea1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\n/-- All two-coordinate faces have a common sum. -/\ndef BhargavaFaceMagic.FaceMagic {R : Type u} [Ring R] (n : ℕ) (f : Finset (Fin n) → R) : Prop :=\n  ∃ C : R, ∀ (S : Finset (Fin n)) (i j : Fin n),\n    i ∉ S → j ∉ S → i ≠ j →\n      f S + f (insert i S) + f (insert j S) + f (insert i (insert j S)) = C\n\n/-- The submodule of arrays satisfying the face-sum condition. -/\ndef BhargavaFaceMagic.faceMagicModule {R : Type u} [Ring R] (n : ℕ) :\n    Submodule R (Finset (Fin n) → R) where\n  carrier := {f | BhargavaFaceMagic.FaceMagic n f}\n  zero_mem' := by\n    refine ⟨0, ?_⟩\n    intro S i j hi hj hij\n    simp\n  add_mem' := by\n    rintro f g ⟨C, hC⟩ ⟨D, hD⟩\n    refine ⟨C + D, ?_⟩\n    intro S i j hi hj hij\n    calc\n      (f + g) S + (f + g) (insert i S) + (f + g) (insert j S) +\n          (f + g) (insert i (insert j S)) =\n        (f S + f (insert i S) + f (insert j S) + f (insert i (insert j S))) +\n          (g S + g (insert i S) + g (insert j S) + g (insert i (insert j S))) := by\n            simp only [Pi.add_apply]\n            abel\n      _ = C + D := by rw [hC S i j hi hj hij, hD S i j hi hj hij]\n  smul_mem' := by\n    intro r f ⟨C, hC⟩\n    refine ⟨r • C, ?_⟩\n    intro S i j hi hj hij\n    simpa only [Pi.smul_apply, smul_add] using\n      congrArg (fun z : R => r • z) (hC S i j hi hj hij)\n\n/-- Bhargava's module structure question in positive even characteristic. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type u) [Ring R] (c : ℕ) [CharP R c], 0 < c → Even c →\n    Nonempty (BhargavaFaceMagic.faceMagicModule (R := R) 0 ≃ₗ[R] R) ∧\n    Nonempty (BhargavaFaceMagic.faceMagicModule (R := R) 1 ≃ₗ[R] R × R) ∧\n    ∀ n : ℕ, 2 ≤ n →\n      Nonempty (BhargavaFaceMagic.faceMagicModule (R := R) n ≃ₗ[R] R × (Fin n → R) × R)\n",
+    "state": "preparing",
+    "target_digest": "c4207c105afc454f1d363ef1c28daeda6544d8183879e0907013257accdef3cb"
+  },
+  "target_id": "proposition"
+}

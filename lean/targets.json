@@ -24,6 +24,30 @@
           "value": "这一分类确定了每个维数的自由模结构。当 $n\\ge 2$ 时，空集处的值、$n$ 个单元素集处的值和共同面和给出独立坐标。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimensions zero and one have no two-coordinate faces and therefore have one and two unconstrained entries, respectively. Dimension two is the first instance with a face.",
+        "correspondence": {
+          "conclusion": "For each R the target asks for left-linear equivalences with R in dimension zero, R × R in dimension one, and R × (Fin n → R) × R in every dimension n at least two.",
+          "correspondence": "The relabeling from Fin n to positions 1 through n preserves the subset indices, the four entries of each face, and the quantifier for the one common sum. Lean’s finite function module realizes the middle factor R^n.",
+          "definitions": "Equations (1) through (4) in §2 on printed pp. 11–12 define full binary-coordinate arrays and a common sum over all two-coordinate faces.",
+          "hypotheses": "R is a unital ring of characteristic c with 0 < c and Even c. The array entries are arbitrary elements of R, and all natural dimensions are covered by the three cases.",
+          "reviewer": "site-review-xj1xRGO0CrSvJuPIIjsXxIu0BrROu2COjZAL7seNtEM",
+          "scope": "The first bullet of §6.2 is the selected problem. The broader noninvertibility remark on p. 27 and the prescribed-entry orbit and subset-sum questions have distinct scopes. The explicit answer comes from the fixed TrureTuring theorem.",
+          "source_statement": "Manjul Bhargava, arXiv:2609.26762v1, §6.2, printed p. 29, first closing bullet, asks for the R-module structure of face-magic hypercubes when the characteristic is even and positive."
+        },
+        "dependencies": "The source correspondence uses Bhargava equations (1) through (4) and the §6.2 question. Target.lean imports Mathlib and defines its own predicate and submodule. The proposed proof invokes the separate fixed TrureTuring theorem.",
+        "domains": "The scalar ring may be noncommutative. Vertex indices are finite subsets of the n coordinate directions and all three codomains use the regular left R-module.",
+        "evidence": {
+          "audit_sha256": "c5e4b06e29ae0a15c3b5486fc07bf816f221ec708d32a59f5cf634bfcddb50a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c8baf040d174955fd1016d1f0fb1caf5f989e56b0b6262f23a88f4325e9f8e1"
+        },
+        "nonvacuity": "The ring ℤ/2ℤ satisfies the characteristic premises. The zero array belongs to the module in every dimension, and at n = 2 the face predicate imposes an actual equality with its witness.",
+        "preparer": "site-publication-006e51d3321787a1dd9f972d314c4056c39fa984",
+        "reviewer": "site-review-xj1xRGO0CrSvJuPIIjsXxIu0BrROu2COjZAL7seNtEM",
+        "source_sha256": "fffb8d2ebac07a86d71d128e969c40895fbfa31f5b297ab84607313b79aa5ea1",
+        "target_digest": "c4207c105afc454f1d363ef1c28daeda6544d8183879e0907013257accdef3cb"
+      },
       "source": {
         "authors": [
           "Manjul Bhargava"
@@ -34,7 +58,7 @@
         "revision": "006e51d3321787a1dd9f972d314c4056c39fa984",
         "sha256": "fffb8d2ebac07a86d71d128e969c40895fbfa31f5b297ab84607313b79aa5ea1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c4207c105afc454f1d363ef1c28daeda6544d8183879e0907013257accdef3cb"
     }
   }

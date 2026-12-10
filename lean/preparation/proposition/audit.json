@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Characteristic two is the first included case. The positivity premise excludes characteristic zero and the parity premise excludes characteristic one and all odd characteristics.",
+      "clause": "unital-ring-positive-even-characteristic",
+      "conclusion": "Every ring and characteristic satisfying these hypotheses receives the conjunction of all three left-module classification obligations.",
+      "definitions": "Lean Ring supplies the unit and additive abelian group, and CharP R c says that the natural-number characteristic of R is exactly c.",
+      "dependencies": "The characteristic translation uses the Mathlib Ring and CharP classes, the order on natural numbers, and the standard Even predicate.",
+      "hypotheses": "The propositions 0 < c and Even c jointly express that the characteristic is a positive even integer. Ring supplies an associative multiplication with unit and allows noncommutative rings.",
+      "nonvacuity": "The unital ring ℤ/2ℤ has characteristic two. The pair of premises is therefore realized and the dimension obligations have concrete ring instances.",
+      "quantifiers": "The target binds every ring R in a polymorphic universe and every natural c with its characteristic instance, with the two implications preceding all dimension clauses.",
+      "scope_and_credit": "Bhargava poses the positive even characteristic question in the first closing bullet of §6.2 on printed p. 29. The wider remark on printed p. 27 discusses every ring where two is noninvertible.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 there is a single index, the empty subset. At n = 1 the indices are the empty subset and the unique singleton.",
+      "clause": "vertex-index-and-array-domain",
+      "conclusion": "The function domain models the full order-two n-dimensional cube. Its function space contains every array to which the common-face-sum predicate applies.",
+      "definitions": "A finite subset of Fin n specifies the coordinates with binary value one. Relabeling positions 0 through n minus one as 1 through n identifies the Lean function with the paper array.",
+      "dependencies": "The indexing uses Finset and Fin from Mathlib. Section 2 on printed p. 11, equations (1) through (3), identifies binary vertex coordinates with subsets.",
+      "hypotheses": "Each axis has exactly two positions. The type of f permits repeated entries and imposes the characteristic restriction only through the enclosing target.",
+      "nonvacuity": "The empty subset is an index in every dimension and the zero-valued function is available over every ring in the target.",
+      "quantifiers": "The natural parameter n ranges over all nonnegative integers and f can take an arbitrary ring value at every subset of the n coordinate positions.",
+      "scope_and_credit": "The indexing and the ambient arrays come from Bhargava §2 and carry over to the non-normal arrays of §6.2. The separate questions about fixed sets of entries impose additional conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is zero or one, no pair of distinct directions exists and the existential face condition holds for every array, with zero available as a witness.",
+      "clause": "common-two-coordinate-face-sum",
+      "conclusion": "The sum of the four array entries equals the same C for all the permitted triples S, i and j, as required by the frozen definition and Bhargava’s equation (4).",
+      "definitions": "The four vertices of the face are S, insert i S, insert j S and insert i (insert j S). These correspond term for term to the four indexed entries of equation (4).",
+      "dependencies": "The definition uses finite-set insertion and ring addition. The order of addition in Lean follows the source identity and the ring additive operation is commutative.",
+      "hypotheses": "The implications i ∉ S, j ∉ S and i ≠ j ensure that both face directions are fresh and distinct. A change in the order of these directions leaves the same four vertices.",
+      "nonvacuity": "For n at least two, the empty base and two distinct coordinates give an actual face. The zero array satisfies every face equality with common sum zero.",
+      "quantifiers": "The predicate first chooses one C in R for the whole array, and then ranges over every base subset S and every ordered pair of coordinate indices i and j.",
+      "scope_and_credit": "Printed p. 12 of Bhargava §2 supplies equation (4), which defines the common-sum condition applied in the §6.2 question. The witness C is associated with the array through the predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimensions zero and one every pointwise array belongs to the submodule. In higher dimensions the actual common face sum is determined by evaluating a face.",
+      "clause": "left-module-of-arrays",
+      "conclusion": "The submodule contains the zero array with witness zero, the sum array with witness C + D, and the scaled array with witness r • C.",
+      "definitions": "The Submodule is taken in the pointwise function module Finset (Fin n) → R. Its carrier is defined by FaceMagic, and its scalar action is pointwise left multiplication.",
+      "dependencies": "Mathlib supplies the Pi module structure and Submodule. The closure proof uses pointwise addition and scalar action, additive commutativity and the identity smul_add.",
+      "hypotheses": "The ring structure gives an abelian additive group and left distributivity. The input witnesses for addition are C and D and the input witness for scalar multiplication is C.",
+      "nonvacuity": "Every dimension has the zero-valued member. In characteristic two the constant-one array is also a member, distinct from the zero array.",
+      "quantifiers": "For each ring and dimension, the carrier consists of exactly those functions having a common sum. Module closure applies to every pair of its arrays and every scalar in the ring.",
+      "scope_and_credit": "Bhargava’s §6.2 asks for the R-module of arrays. The frozen carrier stores the array, with membership justified by existence of a common face sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no two-coordinate faces in either dimension. Dimension zero has a single array position and dimension one has two positions.",
+      "clause": "dimensions-zero-and-one",
+      "conclusion": "The two conjuncts assert U₀(R) ≃ R and U₁(R) ≃ R × R. Both equivalences use modules over the original ring R.",
+      "definitions": "The Lean construct Nonempty applied to a LinearEquiv expresses the existence of an isomorphism of left R-modules. The codomains are R and the pointwise module R × R.",
+      "dependencies": "These cases depend on the frozen faceMagicModule definition and the usual Mathlib modules and linear equivalences for the ring and its product.",
+      "hypotheses": "Both obligations inherit the same unital ring and characteristic assumptions and use the unrestricted array carrier and its entrywise operations.",
+      "nonvacuity": "Both function domains have an index. Over ℤ/2ℤ both codomains contain distinct zero and nonzero vectors and the face predicate is satisfied by every array.",
+      "quantifiers": "For every permitted R, the target requires both of the stated linear equivalences, with dimensions zero and one fixed explicitly.",
+      "scope_and_credit": "The explicit low-dimensional answers instantiate Bhargava’s question as formal requirements. The fixed TrureTuring structure theorem states both cases as its first two conjuncts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the empty subset and the two directions identify the single geometric two-coordinate face. The n = 0 and n = 1 cases have their own conclusions.",
+      "clause": "dimensions-at-least-two",
+      "conclusion": "The target asserts existence of the isomorphism Uₙ(R) ≃ R × Rⁿ × R. The fixed theorem gives this direction from the face-magic submodule to the displayed product.",
+      "definitions": "The factor R^n in the manuscript is the n-fold pointwise module Fin n → R. Both outer factors are copies of the regular left module R.",
+      "dependencies": "The frozen target uses Mathlib’s function and product modules. The cited TrureTuring proof uses the same face condition and identifies the empty entry, the singleton entries and the common face sum.",
+      "hypotheses": "The dimensions in this branch satisfy 2 ≤ n, which provides two distinct coordinate directions. The characteristic condition constrains R and permits either parity of n.",
+      "nonvacuity": "Dimension two occurs for every admissible ring and has a genuine four-vertex face. The product has one coordinate for each singleton and the two outer coordinates.",
+      "quantifiers": "After choosing an admissible ring and characteristic, every natural n with 2 ≤ n must admit a left R-linear equivalence of the specified type.",
+      "scope_and_credit": "The module question is Bhargava’s §6.2 first closing bullet. The specific product answer is the third branch of the fixed TrureTuring theorem at lines 409–415, valid for every unital ring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c8baf040d174955fd1016d1f0fb1caf5f989e56b0b6262f23a88f4325e9f8e1",
+  "repository": "lean4human/L4H-20261210-081647-CE10-BhargavaFaceMagicModuleEvenCharacteristic",
+  "reviewer_operation": "site-review-xj1xRGO0CrSvJuPIIjsXxIu0BrROu2COjZAL7seNtEM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first closing question on printed p. 29 of Bhargava §6.2 asks for the module of all face-magic arrays in positive even characteristic. The six anchored clauses cover the scalar ring, the full subset-indexed array, every face and its common sum, the left submodule, and the isomorphism types in all dimensions. The earlier reference to noninvertibility of two supplies context, while the subsequent bullets impose prescribed entries or ask recovery questions. The frozen manuscript presents the module types as obligations. The referenced TrureTuring classification supplies those types and their proof.",
+  "source_digest": "fffb8d2ebac07a86d71d128e969c40895fbfa31f5b297ab84607313b79aa5ea1",
+  "target_id": "proposition"
+}
