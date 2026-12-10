@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-081647-CE10-BhargavaFaceMagicModuleEvenCharacteristic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $R$ be a unital ring of positive even characteristic. For each integer $n\\ge 0$, index the vertices of the $n$-dimensional hypercube of order two by subsets $S\\subseteq\\{1,\\ldots,n\\}$. An array $A=(a_S)$ with entries in $R$ is face-magic if there is a common face sum $C\\in R$ such that\n\\[\na_S+a_{S\\cup\\{i\\}}+a_{S\\cup\\{j\\}}+a_{S\\cup\\{i,j\\}}=C\n\\]\nfor every $S$ and distinct $i,j\\in\\{1,\\ldots,n\\}\\setminus S$. Let $U_n(R)$ be the left $R$-module of these arrays under entrywise operations.\n\nDetermine the structure of $U_n(R)$. Establish the following isomorphisms of left $R$-modules for every such ring:\n\\[\nU_0(R)\\cong R,\\qquad U_1(R)\\cong R\\times R,\\qquad\nU_n(R)\\cong R\\times R^n\\times R\\quad(n\\ge 2).\n\\]",
+          "title": "Bhargava’s face-magic hypercube module in positive even characteristic",
+          "value": "The classification determines the free module in every dimension. For $n\\ge 2$, the entry at the empty set, the $n$ entries at singleton sets, and the common face sum give independent coordinates."
+        },
+        "zh": {
+          "statement": "设 $R$ 为偶正特征的含幺环。对每个整数 $n\\ge 0$，用子集 $S\\subseteq\\{1,\\ldots,n\\}$ 标记每个方向有两个位置的 $n$ 维超立方体顶点。称取值于 $R$ 的数组 $A=(a_S)$ 为面幻数组，当且仅当存在共同的面和 $C\\in R$，使得对每个 $S$ 和任意不同的 $i,j\\in\\{1,\\ldots,n\\}\\setminus S$ 都有\n\\[\na_S+a_{S\\cup\\{i\\}}+a_{S\\cup\\{j\\}}+a_{S\\cup\\{i,j\\}}=C\n\\]\n\n记 $U_n(R)$ 为这些数组在逐项运算下构成的左 $R$-模。\n\n求 $U_n(R)$ 的结构。证明对每个这样的环，存在如下左 $R$-模同构。\n\\[\nU_0(R)\\cong R,\\qquad U_1(R)\\cong R\\times R,\\qquad\nU_n(R)\\cong R\\times R^n\\times R\\quad(n\\ge 2).\n\\]",
+          "title": "Bhargava 的偶正特征面幻超立方体模结构问题",
+          "value": "这一分类确定了每个维数的自由模结构。当 $n\\ge 2$ 时，空集处的值、$n$ 个单元素集处的值和共同面和给出独立坐标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Manjul Bhargava"
+        ],
+        "locator": "§6.2, printed p. 29, first bullet in the closing list of questions (“What is the structure of the R-module … when the characteristic is even and positive?”).",
+        "path": "README.md",
+        "prior_credit": "Manjul Bhargava posed the question in §6.2 of arXiv:2609.26762v1. TrureTuring contributors proved the classification over arbitrary unital rings in D5.S3.Combinatorics.Graph.Hypercube.FaceMagicModule.face_magic_module_structure at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "006e51d3321787a1dd9f972d314c4056c39fa984",
+        "sha256": "fffb8d2ebac07a86d71d128e969c40895fbfa31f5b297ab84607313b79aa5ea1"
+      },
+      "state": "preparing",
+      "target_digest": "c4207c105afc454f1d363ef1c28daeda6544d8183879e0907013257accdef3cb"
+    }
+  }
 }
